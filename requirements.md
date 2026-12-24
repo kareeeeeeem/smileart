@@ -21,7 +21,7 @@
 - ممنوع اختراع مؤهلات أو نتائج طبية أو آراء مرضى.
 - «آراء» كلمة من الدكتور + التزامات، وممنوع نشر صور حالات مش بتاعة العيادة.
 - صورة الدكتور تُضاف في `public/assets/images/doctor.jpg` وتظهر تلقائياً.
-- كارت المطوّر (كريم عماد — Senior Flutter Mobile Developer | Full-Stack Developer) في آخر الصفحة بروابط: واتساب، إيميل، CV، App Resume.
+- سطر المطوّر في آخر الصفحة: «كريم عماد» (Senior Flutter Mobile Developer · Full-Stack Developer) — الاسم لينك مباشر لشات الواتساب (wa.me/201004632660).
 
 ## القبول
 - `npm run build` ينجح.

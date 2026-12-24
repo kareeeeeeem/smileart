@@ -4,11 +4,9 @@ import {
   ArrowDown,
   ArrowLeft,
   ArrowUpRight,
-  Briefcase,
   Check,
   Clock3,
   HeartPulse,
-  Mail,
   MapPin,
   Menu,
   MessageCircle,
@@ -36,12 +34,8 @@ const IMG = {
 
 const DEV = {
   name: 'كريم عماد',
-  nameEn: 'Kareem Emad',
-  title: 'Senior Flutter Mobile Developer | Full-Stack Developer',
+  title: 'Senior Flutter Mobile Developer · Full-Stack Developer',
   whatsapp: 'https://wa.me/201004632660',
-  cv: 'https://drive.google.com/file/d/1FgW2CcpHbt8TRuOhwaG42jWWA3Gri5xg/view?usp=sharing',
-  resume: 'https://lnkd.in/dASVvk4s',
-  email: 'kareememad852@gmail.com',
 }
 
 const NAV = [
@@ -910,25 +904,12 @@ function Footer() {
         </div>
 
         <div className="footer__dev" data-reveal>
-          <div className="footer__dev-info">
-            <span className="footer__dev-tag">MADE BY</span>
-            <b>المطوّر: {DEV.name} <i dir="ltr">{DEV.nameEn}</i></b>
-            <small dir="ltr">{DEV.title}</small>
-            <p>
-              خبرة 6+ سنوات في تطوير تطبيقات الموبايل وBackend باستخدام Node.js. عملت مع شركات في أوروبا والخليج
-              في مجالات Healthcare وE-commerce وEducation وTravel وFitness وDelivery — من تصميم الـ UI/UX للاختبار.
-            </p>
-          </div>
-          <div className="footer__dev-actions">
-            <a className="btn btn--light btn--sm" href={DEV.whatsapp} target="_blank" rel="noreferrer">
-              <MessageCircle size={15} /> تواصل مع المطوّر
-            </a>
-            <div className="footer__dev-links">
-              <a href={DEV.cv} target="_blank" rel="noreferrer"><Briefcase size={14} /> CV</a>
-              <a href={DEV.resume} target="_blank" rel="noreferrer"><ArrowUpRight size={14} /> App Resume</a>
-              <a href={`mailto:${DEV.email}`} dir="ltr"><Mail size={14} /> {DEV.email}</a>
-            </div>
-          </div>
+          <span className="footer__dev-tag">MADE BY</span>
+          <a className="footer__dev-link" href={DEV.whatsapp} target="_blank" rel="noreferrer">
+            <b>{DEV.name}</b>
+            <ArrowUpRight size={15} />
+          </a>
+          <span className="footer__dev-role" dir="ltr">{DEV.title}</span>
         </div>
       </div>
     </footer>
