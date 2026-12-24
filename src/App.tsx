@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import type { CSSProperties, ReactNode } from 'react'
+import type { CSSProperties, PointerEvent as ReactPointerEvent, ReactNode } from 'react'
 import {
   ArrowDown,
   ArrowLeft,
@@ -24,7 +24,10 @@ import {
 const PHONE_DISPLAY = '012 822 55378'
 const PHONE_HREF = 'tel:+201282255378'
 const MESSENGER = 'https://m.me/abdelmalakdental'
-const MAPS = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent('شارع سعد زغلول، برج العناني، بنها، مصر')}`
+const WHATSAPP = `https://wa.me/201282255378?text=${encodeURIComponent('السلام عليكم، عايز أحجز موعد في مركز الدكتور/ مايكل عبدالملاك ذكي')}`
+const MAP_QUERY = 'شارع سعد زغلول، برج العناني، بنها، مصر'
+const MAPS = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(MAP_QUERY)}`
+const MAP_EMBED = `https://maps.google.com/maps?q=${encodeURIComponent(MAP_QUERY)}&z=16&hl=ar&output=embed`
 const ADDRESS_LINE_1 = 'شارع سعد زغلول، برج العناني'
 const ADDRESS_LINE_2 = 'فوق QNB — الدور الثالث، بنها'
 
@@ -382,9 +385,85 @@ function MobileMenu({ open, onClose }: { open: boolean; onClose: () => void }) {
   )
 }
 
-function Hero() {
+function Intro() {
+  const [phase, setPhase] = useState<'show' | 'leaving' | 'gone'>(() => {
+    const params = new URLSearchParams(window.location.search)
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches || params.has('static')
+    return reduce ? 'gone' : 'show'
+  })
+  useEffect(() => {
+    if (phase !== 'show') return
+    const t1 = window.setTimeout(() => setPhase('leaving'), 1250)
+    const t2 = window.setTimeout(() => setPhase('gone'), 1950)
+    return () => {
+      window.clearTimeout(t1)
+      window.clearTimeout(t2)
+    }
+  }, [phase])
+  if (phase === 'gone') return null
   return (
-    <section className="hero" id="home">
+    <div className={cx('intro', phase === 'leaving' && 'is-leaving')} aria-hidden="true">
+      <div className="intro__inner">
+        <span className="intro__mark"><ToothMark /></span>
+        <span className="intro__name">ABDEL MALAK</span>
+        <span className="intro__sub">DENTAL · BANHA</span>
+        <span className="intro__bar"><i /></span>
+      </div>
+    </div>
+  )
+}
+
+function QuickDock() {
+  const [visible, setVisible] = useState(false)
+  useEffect(() => {
+    const onScroll = () => setVisible(window.scrollY > 420)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
+  return (
+    <nav className={cx('quick-dock', visible && 'is-visible')} aria-label="تواصل سريع">
+      <a className="quick-dock__item quick-dock__item--wa" href={WHATSAPP} target="_blank" rel="noreferrer" aria-label="كلمنا على واتساب">
+        <MessageCircle size={20} />
+        <span className="quick-dock__label">كلمنا واتساب</span>
+      </a>
+      <a className="quick-dock__item" href={PHONE_HREF} aria-label="اتصل بالعيادة">
+        <Phone size={19} />
+        <span className="quick-dock__label">اتصل بالعيادة</span>
+      </a>
+      <a className="quick-dock__item" href={MAPS} target="_blank" rel="noreferrer" aria-label="موقع العيادة على الخريطة">
+        <MapPin size={19} />
+        <span className="quick-dock__label">موقع العيادة</span>
+      </a>
+    </nav>
+  )
+}
+
+function Hero() {
+  const artRef = useRef<HTMLDivElement>(null)
+  const tilt = (event: ReactPointerEvent<HTMLDivElement>) => {
+    if (event.pointerType === 'touch') return
+    const el = artRef.current
+    if (!el || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const rect = el.getBoundingClientRect()
+    const px = (event.clientX - rect.left) / rect.width - 0.5
+    const py = (event.clientY - rect.top) / rect.height - 0.5
+    el.style.setProperty('--ry', `${(px * 12).toFixed(2)}deg`)
+    el.style.setProperty('--rx', `${(-py * 9).toFixed(2)}deg`)
+  }
+  const untilt = () => {
+    const el = artRef.current
+    if (!el) return
+    el.style.setProperty('--ry', '0deg')
+    el.style.setProperty('--rx', '0deg')
+  }
+  const spotlight = (event: ReactPointerEvent<HTMLElement>) => {
+    if (event.pointerType === 'touch') return
+    event.currentTarget.style.setProperty('--mx', `${((event.clientX / window.innerWidth) * 100).toFixed(1)}%`)
+    event.currentTarget.style.setProperty('--my', `${((event.clientY / window.innerHeight) * 100).toFixed(1)}%`)
+  }
+  return (
+    <section className="hero" id="home" onPointerMove={spotlight}>
       <div className="orb orb--a" data-parallax="0.07" aria-hidden="true" />
       <div className="orb orb--b" data-parallax="-0.05" aria-hidden="true" />
       <div className="wrap hero__grid">
@@ -424,7 +503,7 @@ function Hero() {
         </div>
 
         <div className="hero__art" data-reveal style={REVEAL_D(0.12)}>
-          <div className="hero-art__inner" data-parallax="0.035">
+          <div className="hero-art__inner" data-parallax="0.035" ref={artRef} onPointerMove={tilt} onPointerLeave={untilt}>
             <div className="hero-plate">
               <span className="hero-plate__tag">ABDEL MALAK / DENTAL</span>
               <Emblem />
@@ -705,6 +784,24 @@ function Band() {
           </div>
         </aside>
       </div>
+
+      <div className="wrap">
+        <div className="band__map" data-reveal>
+          <iframe
+            title="موقع مركز الدكتور/ مايكل عبدالملاك ذكي على خريطة Google"
+            src={MAP_EMBED}
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+            allowFullScreen
+          />
+          <div className="band__map-bar">
+            <span><MapPin size={14} /> {ADDRESS_LINE_1} — {ADDRESS_LINE_2}</span>
+            <a className="text-link text-link--light" href={MAPS} target="_blank" rel="noreferrer">
+              الاتجاهات على Google Maps <ArrowUpRight size={15} />
+            </a>
+          </div>
+        </div>
+      </div>
     </section>
   )
 }
@@ -832,6 +929,9 @@ function Contact() {
                 <a className="btn btn--light" href={MESSENGER} target="_blank" rel="noreferrer">
                   <MessageCircle size={16} /> راسلنا على Messenger
                 </a>
+                <a className="btn btn--light" href={WHATSAPP} target="_blank" rel="noreferrer">
+                  <MessageCircle size={16} /> واتساب
+                </a>
               </div>
               <p className="contact__fine" data-reveal style={REVEAL_D(0.22)}>
                 <Clock3 size={15} />
@@ -859,6 +959,10 @@ function Contact() {
                 <div>
                   <span className="book-card__icon"><MessageCircle size={16} /></span>
                   <span><small>ماسنجر</small><a href={MESSENGER} target="_blank" rel="noreferrer">m.me/abdelmalakdental</a></span>
+                </div>
+                <div>
+                  <span className="book-card__icon"><MessageCircle size={16} /></span>
+                  <span><small>واتساب</small><a href={WHATSAPP} target="_blank" rel="noreferrer" dir="ltr">{PHONE_DISPLAY}</a></span>
                 </div>
                 <div>
                   <span className="book-card__icon"><Navigation size={16} /></span>
@@ -932,6 +1036,7 @@ function App() {
 
   return (
     <div className="app">
+      <Intro />
       <div className="page-bg" aria-hidden="true">
         <div className="page-bg__blob page-bg__blob--one" />
         <div className="page-bg__blob page-bg__blob--two" />
@@ -943,6 +1048,7 @@ function App() {
       </div>
       <Header scrolled={scrolled} active={active} onMenu={() => setMenuOpen(true)} />
       <MobileMenu open={menuOpen} onClose={() => setMenuOpen(false)} />
+      <QuickDock />
       <main>
         <Hero />
         <Marquee />
