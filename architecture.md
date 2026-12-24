@@ -14,12 +14,12 @@
 
 ## البنية التقنية
 - React 19 + TypeScript + Vite (`base: './'`).
-- `src/App.tsx`: الثوابت (هاتف/عنوان/صور/بيانات الأقسام) + الهوكس (`useReveal`, `useScrollFx`, `useActiveSection`, `CountUp`) + المكوّنات (`Header`, `MobileMenu`, `Hero`, `Marquee`, `Stats`, `About`, `Services`, `Why`, `Band`, `Cases`, `Voices`, `Faq`, `Contact`, `Footer`) + `Photo` و`CaseArt`.
+- `src/App.tsx`: الثوابت (هاتف/عنوان/صور/بيانات الأقسام) + الهوكس (`useReveal`, `useScrollFx`, `useActiveSection`, `CountUp`) + المكوّنات (`Header`, `MobileMenu`, `Hero`, `Marquee`, `Stats`, `About`, `Services`, `Why`, `Band`, `Voices`, `Faq`, `Contact`, `Footer`) + `Photo`.
 - `src/styles.css`: التوكنز، التخطيط، الحركة، keyframes، responsive (1100/980/700/420)، reduced-motion.
 - لا يوجد backend أو قاعدة بيانات أو أسرار.
 
 ## الصور
-`Photo` بيجرّب مسار `./assets/images/...`؛ لو الملف مش موجود (`onError`) يختفي ويظهر البديل المصمم (مونوجرام البروتريه / رسم السن قبل-بعد). كده استبدال الصور الحقيقية صفر كود.
+`Photo` بيجرّب مسار `./assets/images/...`؛ لو الملف مش موجود (`onError`) يختفي ويظهر البديل المصمم (مونوجرام البروتريه). كده استبدال الصور الحقيقية صفر كود.
 
 ## النشر
 `.github/workflows/deploy.yml` يبني بـ Node 22 (`npm ci && npm run build`) وينشر `dist` على GitHub Pages عند كل push على `main`.

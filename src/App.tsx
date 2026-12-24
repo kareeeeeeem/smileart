@@ -4,9 +4,11 @@ import {
   ArrowDown,
   ArrowLeft,
   ArrowUpRight,
+  Briefcase,
   Check,
   Clock3,
   HeartPulse,
+  Mail,
   MapPin,
   Menu,
   MessageCircle,
@@ -30,12 +32,16 @@ const ADDRESS_LINE_2 = 'فوق QNB — الدور الثالث، بنها'
 
 const IMG = {
   doctor: './assets/images/doctor.jpg',
-  case1Before: './assets/images/case-1-before.jpg',
-  case1After: './assets/images/case-1-after.jpg',
-  case2Before: './assets/images/case-2-before.jpg',
-  case2After: './assets/images/case-2-after.jpg',
-  case3Before: './assets/images/case-3-before.jpg',
-  case3After: './assets/images/case-3-after.jpg',
+}
+
+const DEV = {
+  name: 'كريم عماد',
+  nameEn: 'Kareem Emad',
+  title: 'Senior Flutter Mobile Developer | Full-Stack Developer',
+  whatsapp: 'https://wa.me/201004632660',
+  cv: 'https://drive.google.com/file/d/1FgW2CcpHbt8TRuOhwaG42jWWA3Gri5xg/view?usp=sharing',
+  resume: 'https://lnkd.in/dASVvk4s',
+  email: 'kareememad852@gmail.com',
 }
 
 const NAV = [
@@ -296,57 +302,6 @@ function Photo({ src, alt, className }: { src: string; alt: string; className?: 
       decoding="async"
       onError={() => setFailed(true)}
     />
-  )
-}
-
-function CaseArt({ variant, uid }: { variant: 'before' | 'after'; uid: string }) {
-  const before = variant === 'before'
-  const gid = `ca-${variant}-${uid}`
-  return (
-    <svg className={cx('case-art', before && 'case-art--before')} viewBox="0 0 120 120" aria-hidden="true">
-      <defs>
-        <linearGradient id={gid} x1="0" y1="0" x2="1" y2="1">
-          {before ? (
-            <>
-              <stop offset="0" stopColor="#e7d9bf" />
-              <stop offset=".55" stopColor="#d3bf97" />
-              <stop offset="1" stopColor="#b39767" />
-            </>
-          ) : (
-            <>
-              <stop offset="0" stopColor="#fffefb" />
-              <stop offset=".5" stopColor="#f8f0e0" />
-              <stop offset="1" stopColor="#dcc59a" />
-            </>
-          )}
-        </linearGradient>
-      </defs>
-      <circle cx="60" cy="60" r="52" fill="none" stroke={before ? 'rgba(138,99,41,.2)' : 'rgba(169,125,63,.32)'} strokeWidth="1" strokeDasharray="2 6" />
-      <ellipse cx="60" cy="103" rx="25" ry="4" fill="rgba(120,92,50,.16)" />
-      <g transform="translate(28 20) scale(.82)">
-        <path d={TOOTH_PATH} fill={`url(#${gid})`} stroke={before ? '#b79c6c' : '#dcc69e'} strokeWidth="1.2" />
-        <path d="M22 17c5-6 12-7 18-4 7-3 14-2 18 4-5-1-11 2-17 8-5-5-12-8-19-8Z" fill={before ? 'rgba(110,84,44,.22)' : 'rgba(255,255,255,.85)'} />
-        {before ? (
-          <g fill="rgba(110,84,44,.42)">
-            <circle cx="33" cy="33" r="3.2" />
-            <circle cx="48" cy="42" r="2.4" />
-            <circle cx="27" cy="54" r="2" />
-            <circle cx="51" cy="62" r="1.7" />
-          </g>
-        ) : (
-          <g fill="#fff" opacity=".9">
-            <path d="M30 34l2.4 5.8L38 42l-5.6 2.2L30 50l-2.4-5.8L22 42l5.6-2.2z" />
-            <path d="M52 26l1.7 4 4 1.7-4 1.7-1.7 4-1.7-4-4-1.7 4-1.7z" opacity=".8" />
-          </g>
-        )}
-      </g>
-      {!before && (
-        <g fill="#c79f5c">
-          <path d="M96 30l2.2 5.2 5.2 2.2-5.2 2.2-2.2 5.2-2.2-5.2-5.2-2.2 5.2-2.2z" />
-          <circle cx="24" cy="86" r="2" opacity=".7" />
-        </g>
-      )}
-    </svg>
   )
 }
 
@@ -760,60 +715,6 @@ function Band() {
   )
 }
 
-function Cases() {
-  const cases = [
-    { num: '01', title: 'حالة 01', note: 'ترميم تجميلي', before: IMG.case1Before, after: IMG.case1After },
-    { num: '02', title: 'حالة 02', note: 'تنظيف وتلميع', before: IMG.case2Before, after: IMG.case2After },
-    { num: '03', title: 'حالة 03', note: 'تركيبات', before: IMG.case3Before, after: IMG.case3After },
-  ]
-  return (
-    <section className="section cases" id="cases">
-      <div className="wrap">
-        <div className="cases__head">
-          <div>
-            <span className="eyebrow" data-reveal>قبل وبعد <em>BEFORE / AFTER</em></span>
-            <h2 data-reveal style={REVEAL_D(0.05)}>
-              الفرق… <span className="accent">لما نتكلم بالصور.</span>
-            </h2>
-          </div>
-          <p className="cases__note" data-reveal style={REVEAL_D(0.1)}>
-            رسومات توضيحية لحد ما نضيف صور حقيقية من العيادة. مش بنألف نتايج طبية، ومش بننشر صور حد غير بموافقته.
-          </p>
-        </div>
-
-        <div className="cases__grid">
-          {cases.map((item, index) => (
-            <article className="case" key={item.num} data-reveal style={REVEAL_D(index * 0.08)}>
-              <div className="case__visual">
-                <div className="case__half case__half--before">
-                  <span className="case__chip">قبل <small>BEFORE</small></span>
-                  <CaseArt variant="before" uid={item.num} />
-                  <Photo className="case__photo" src={item.before} alt={`${item.title} — قبل`} />
-                </div>
-                <div className="case__half case__half--after">
-                  <span className="case__chip">بعد <small>AFTER</small></span>
-                  <CaseArt variant="after" uid={item.num} />
-                  <Photo className="case__photo" src={item.after} alt={`${item.title} — بعد`} />
-                </div>
-                <span className="case__split" aria-hidden="true" />
-              </div>
-              <div className="case__meta">
-                <b>{item.title}</b>
-                <span>{item.note} · رسم توضيحي</span>
-              </div>
-            </article>
-          ))}
-        </div>
-
-        <p className="cases__fine" data-reveal>
-          <ShieldCheck size={15} />
-          الصور الحقيقية بتتنشر بس بعد موافقة الحالة — لحد ساعتها بنعرض رسم توضيحي بأمانة.
-        </p>
-      </div>
-    </section>
-  )
-}
-
 function Voices() {
   const commitments = [
     'بنسمع قبل ما نتكلم، وبنشرح قبل ما نبدأ.',
@@ -1007,6 +908,28 @@ function Footer() {
           <span>© 2026 مركز الدكتور/ مايكل عبدالملاك ذكي — بنها</span>
           <span className="footer__mono" dir="ltr">ABDEL MALAK DENTAL / BANHA, EGYPT</span>
         </div>
+
+        <div className="footer__dev" data-reveal>
+          <div className="footer__dev-info">
+            <span className="footer__dev-tag">MADE BY</span>
+            <b>المطوّر: {DEV.name} <i dir="ltr">{DEV.nameEn}</i></b>
+            <small dir="ltr">{DEV.title}</small>
+            <p>
+              خبرة 6+ سنوات في تطوير تطبيقات الموبايل وBackend باستخدام Node.js. عملت مع شركات في أوروبا والخليج
+              في مجالات Healthcare وE-commerce وEducation وTravel وFitness وDelivery — من تصميم الـ UI/UX للاختبار.
+            </p>
+          </div>
+          <div className="footer__dev-actions">
+            <a className="btn btn--light btn--sm" href={DEV.whatsapp} target="_blank" rel="noreferrer">
+              <MessageCircle size={15} /> تواصل مع المطوّر
+            </a>
+            <div className="footer__dev-links">
+              <a href={DEV.cv} target="_blank" rel="noreferrer"><Briefcase size={14} /> CV</a>
+              <a href={DEV.resume} target="_blank" rel="noreferrer"><ArrowUpRight size={14} /> App Resume</a>
+              <a href={`mailto:${DEV.email}`} dir="ltr"><Mail size={14} /> {DEV.email}</a>
+            </div>
+          </div>
+        </div>
       </div>
     </footer>
   )
@@ -1047,7 +970,6 @@ function App() {
         <Services />
         <Why />
         <Band />
-        <Cases />
         <Voices />
         <Faq />
         <Contact />
